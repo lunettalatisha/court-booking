@@ -16,22 +16,28 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isDisabled = onPressedButton == null;
+
     return SizedBox(
       width: widthButton,
       height: heightButton,
       child: ElevatedButton(
         onPressed: onPressedButton,
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.black,
+          backgroundColor: isDisabled ? Colors.grey.shade300 : Colors.black,
+          disabledBackgroundColor: Colors.grey.shade300,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadiusGeometry.circular(20)
-          )
+            borderRadius: BorderRadius.circular(20),
+          ),
         ),
-        child: Text(textButton, style: TextStyle(
-          fontWeight: FontWeight.bold,
-          fontSize: 16,
-          color: Colors.white
-        ),),
+        child: Text(
+          textButton,
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+            color: isDisabled ? Colors.grey.shade500 : Colors.white,
+          ),
+        ),
       ),
     );
   }
